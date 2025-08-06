@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects | Amir Mostafa</title>
+    <link rel="manifest" href="manifest.json" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="images/icons/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png" />
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <h1>My Projects</h1>
+        <nav>
+          <a href="index.html"><i class="fas fa-home"></i> Home</a>
+          <a href="about.html"><i class="fas fa-user"></i> About</a>
+          <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+          <a href="projects.html"><i class="fas fa-code"></i> Projects</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="card">
+        <div class="projects-controls">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search projects..."
+            class="search-input"
+          />
+          <select title="filter" id="filterSelect" class="filter-select">
+            <option value="all">All Projects</option>
+            <option value="web">Web Development</option>
+            <option value="mobile">Mobile Apps</option>
+            <option value="design">Design</option>
+          </select>
+        </div>
+
+        <div id="projectsContainer" class="projects-grid"></div>
+      </div>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
