@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projects | Amir Mostafa</title>
+    <title>Posts | Amir Mostafa</title>
     <link rel="manifest" href="manifest.json" />
     <link
       rel="stylesheet"
@@ -16,37 +16,55 @@
   <body>
     <header>
       <div class="header-container">
-        <h1>My Projects</h1>
+        <h1>Latest Posts</h1>
         <nav>
           <a href="index.html"><i class="fas fa-home"></i> Home</a>
           <a href="about.html"><i class="fas fa-user"></i> About</a>
           <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
-          <a href="projects.html"><i class="fas fa-code"></i> Projects</a>
+          <a href="projects.html"><i class="fas fa-newspaper"></i> Posts</a>
         </nav>
       </div>
     </header>
 
     <main>
       <div class="card">
-        <div class="projects-controls">
+        <div class="posts-header">
+          <div class="posts-info">
+            <h2>
+              <i class="fas fa-newspaper"></i> Posts from JSONPlaceholder API
+            </h2>
+            <p>Fetched with offline support and caching</p>
+          </div>
+          <div class="network-status" id="networkStatus">
+            <i class="fas fa-wifi"></i>
+            <span>Online</span>
+          </div>
+        </div>
+
+        <div class="posts-controls">
           <input
             type="text"
             id="searchInput"
-            placeholder="Search projects..."
+            placeholder="Search posts by title or content..."
             class="search-input"
           />
           <select title="filter" id="filterSelect" class="filter-select">
-            <option value="all">All Projects</option>
-            <option value="web">Web Development</option>
-            <option value="mobile">Mobile Apps</option>
-            <option value="design">Design</option>
+            <option value="all">All Posts</option>
+            <option value="1">User ID: 1</option>
+            <option value="2">User ID: 2</option>
+            <option value="3">User ID: 3</option>
+            <option value="4">User ID: 4</option>
+            <option value="5">User ID: 5</option>
           </select>
+          <button id="refreshBtn" class="refresh-btn">
+            <i class="fas fa-sync-alt"></i> Refresh
+          </button>
         </div>
 
-        <div id="projectsContainer" class="projects-grid"></div>
+        <div id="postsContainer" class="posts-grid"></div>
       </div>
     </main>
 
-    <script src="main.js"></script>
+    <script src="posts.js"></script>
   </body>
 </html>

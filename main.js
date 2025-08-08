@@ -1,3 +1,21 @@
+// Service Worker Registration
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then((registration) => {
+        console.log("Service Worker registered successfully:", registration);
+      })
+      .catch((error) => {
+        console.log("Service Worker registration failed:", error);
+      });
+  });
+}
+
+// API Configuration
+const API_BASE_URL = "https://jsonplaceholder.typicode.com";
+const POSTS_ENDPOINT = "/posts";
+
 // Sample projects data
 const projects = [
   {
@@ -55,9 +73,46 @@ const projects = [
 const projectsContainer = document.getElementById("projectsContainer");
 const searchInput = document.getElementById("searchInput");
 const filterSelect = document.getElementById("filterSelect");
+const postsContainer = document.getElementById("postsContainer");
 
-// Display all projects initially
-displayProjects(projects);
+// Initialize the application
+initializeApp();
+
+// Function to initialize the application
+async function initializeApp() {
+  // Display all projects initially
+  displayProjects(projects);
+
+  // Set up network status monitoring
+  setupNetworkMonitoring();
+
+  // Fetch and display posts
+  await fetchAndDisplayPosts();
+}
+
+// Network status monitoring
+function setupNetworkMonitoring() {
+  const networkStatus = document.getElementById("networkStatus");
+
+  function updateNetworkStatus() {
+    if (navigator.onLine) {
+      networkStatus.innerHTML =
+        '<i class="fas fa-wifi"></i><span>Online</span>';
+      networkStatus.className = "network-status online";
+    } else {
+      networkStatus.innerHTML =
+        '<i class="fas fa-wifi-slash"></i><span>Offline</span>';
+      networkStatus.className = "network-status offline";
+    }
+  }
+
+  // Initial status
+  updateNetworkStatus();
+
+  // Listen for online/offline events
+  window.addEventListener("online", updateNetworkStatus);
+  window.addEventListener("offline", updateNetworkStatus);
+}
 
 // Filter projects based on search input
 searchInput.addEventListener("input", (e) => {
@@ -116,4 +171,84 @@ function displayProjects(projectsToDisplay) {
 
     projectsContainer.appendChild(projectCard);
   });
+}
+
+// API Functions
+async function fetchAndDisplayPosts() {
+  try {
+    showLoadingState();
+    const posts = await fetchPosts();
+    displayPosts(posts);
+  } catch (error) {
+    console.error("Error fetching posts:", error);
+    showOfflineMessage();
+  }
+}
+
+async function fetchPosts() {
+  const response = await fetch(`${API_BASE_URL}${POSTS_ENDPOINT}?_limit=10`);
+  if (!response.ok) {
+    throw new Error("Failed to fetch posts");
+  }
+
+  const data = await response.json();
+
+  // Check if the response is an offline message
+  if (data.status === "offline" || data.message) {
+    throw new Error("Offline");
+  }
+
+  return data;
+}
+
+function displayPosts(posts) {
+  if (!postsContainer) return;
+
+  postsContainer.innerHTML = "";
+
+  posts.forEach((post) => {
+    const postCard = document.createElement("div");
+    postCard.className = "post-card";
+
+    postCard.innerHTML = `
+      <div class="post-content">
+        <h3 class="post-title">${post.title}</h3>
+        <p class="post-body">${post.body}</p>
+        <div class="post-meta">
+          <span class="post-id">Post #${post.id}</span>
+          <span class="post-user">User ID: ${post.userId}</span>
+        </div>
+      </div>
+    `;
+
+    postsContainer.appendChild(postCard);
+  });
+}
+
+function showLoadingState() {
+  if (!postsContainer) return;
+
+  postsContainer.innerHTML = `
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Loading posts...</p>
+    </div>
+  `;
+}
+
+function showOfflineMessage() {
+  if (!postsContainer) return;
+
+  postsContainer.innerHTML = `
+    <div class="offline-message">
+      <div class="offline-icon">
+        <i class="fas fa-wifi-slash"></i>
+      </div>
+      <h3>Connection Lost</h3>
+      <p>You are currently offline. Please check your internet connection and try again.</p>
+      <button onclick="fetchAndDisplayPosts()" class="retry-btn">
+        <i class="fas fa-redo"></i> Retry
+      </button>
+    </div>
+  `;
 }
